@@ -1,0 +1,843 @@
+{
+  "characterId": "character_001",
+  "skeletonType": "human",
+  "viewMode": "left",
+  "output": {
+    "frameWidth": 512,
+    "frameHeight": 512,
+    "fps": 12,
+    "scale": 1,
+    "gifPreview": true
+  },
+  "partRegions": {
+    "front": {
+      "head": {
+        "x": 375,
+        "y": 6,
+        "w": 274,
+        "h": 292
+      },
+      "torso": {
+        "x": 340,
+        "y": 189,
+        "w": 343,
+        "h": 531
+      },
+      "leftUpperArm": {
+        "x": 201,
+        "y": 238,
+        "w": 262,
+        "h": 361
+      },
+      "leftLowerArm": {
+        "x": 158,
+        "y": 470,
+        "w": 305,
+        "h": 405
+      },
+      "leftHand": {
+        "x": 183,
+        "y": 760,
+        "w": 294,
+        "h": 230
+      },
+      "rightUpperArm": {
+        "x": 559,
+        "y": 238,
+        "w": 262,
+        "h": 361
+      },
+      "rightLowerArm": {
+        "x": 559,
+        "y": 470,
+        "w": 306,
+        "h": 405
+      },
+      "rightHand": {
+        "x": 580,
+        "y": 760,
+        "w": 260,
+        "h": 230
+      },
+      "leftThigh": {
+        "x": 313,
+        "y": 601,
+        "w": 235,
+        "h": 434
+      },
+      "leftShin": {
+        "x": 289,
+        "y": 877,
+        "w": 220,
+        "h": 449
+      },
+      "leftFoot": {
+        "x": 252,
+        "y": 1187,
+        "w": 198,
+        "h": 322
+      },
+      "rightThigh": {
+        "x": 475,
+        "y": 601,
+        "w": 234,
+        "h": 434
+      },
+      "rightShin": {
+        "x": 513,
+        "y": 877,
+        "w": 219,
+        "h": 449
+      },
+      "rightFoot": {
+        "x": 572,
+        "y": 1187,
+        "w": 197,
+        "h": 322
+      }
+    },
+    "back": {
+      "head": {
+        "x": 347,
+        "y": 9,
+        "w": 313,
+        "h": 293
+      },
+      "torso": {
+        "x": 341,
+        "y": 193,
+        "w": 328,
+        "h": 531
+      },
+      "leftUpperArm": {
+        "x": 197,
+        "y": 241,
+        "w": 265,
+        "h": 362
+      },
+      "leftLowerArm": {
+        "x": 169,
+        "y": 474,
+        "w": 293,
+        "h": 406
+      },
+      "leftHand": {
+        "x": 194,
+        "y": 764,
+        "w": 283,
+        "h": 230
+      },
+      "rightUpperArm": {
+        "x": 547,
+        "y": 241,
+        "w": 266,
+        "h": 362
+      },
+      "rightLowerArm": {
+        "x": 547,
+        "y": 474,
+        "w": 294,
+        "h": 406
+      },
+      "rightHand": {
+        "x": 566,
+        "y": 764,
+        "w": 250,
+        "h": 230
+      },
+      "leftThigh": {
+        "x": 307,
+        "y": 605,
+        "w": 236,
+        "h": 435
+      },
+      "leftShin": {
+        "x": 282,
+        "y": 882,
+        "w": 220,
+        "h": 449
+      },
+      "leftFoot": {
+        "x": 259,
+        "y": 1192,
+        "w": 186,
+        "h": 323
+      },
+      "rightThigh": {
+        "x": 467,
+        "y": 605,
+        "w": 236,
+        "h": 435
+      },
+      "rightShin": {
+        "x": 507,
+        "y": 882,
+        "w": 218,
+        "h": 449
+      },
+      "rightFoot": {
+        "x": 562,
+        "y": 1192,
+        "w": 186,
+        "h": 323
+      }
+    },
+    "left": {
+      "head": {
+        "x": 406,
+        "y": 5,
+        "w": 218,
+        "h": 291
+      },
+      "torso": {
+        "x": 412,
+        "y": 202,
+        "w": 190,
+        "h": 513
+      },
+      "frontUpperArm": {
+        "x": 462,
+        "y": 235,
+        "w": 198,
+        "h": 389
+      },
+      "frontLowerArm": {
+        "x": 467,
+        "y": 466,
+        "w": 189,
+        "h": 476
+      },
+      "frontHand": {
+        "x": 473,
+        "y": 889,
+        "w": 127,
+        "h": 188
+      },
+      "backUpperArm": {
+        "x": 375,
+        "y": 235,
+        "w": 171,
+        "h": 389
+      },
+      "backLowerArm": {
+        "x": 348,
+        "y": 466,
+        "w": 193,
+        "h": 476
+      },
+      "backHand": {
+        "x": 387,
+        "y": 761,
+        "w": 173,
+        "h": 251
+      },
+      "frontThigh": {
+        "x": 454,
+        "y": 596,
+        "w": 186,
+        "h": 433
+      },
+      "frontShin": {
+        "x": 454,
+        "y": 871,
+        "w": 172,
+        "h": 447
+      },
+      "frontFoot": {
+        "x": 444,
+        "y": 1179,
+        "w": 187,
+        "h": 321
+      },
+      "backThigh": {
+        "x": 348,
+        "y": 596,
+        "w": 206,
+        "h": 433
+      },
+      "backShin": {
+        "x": 409,
+        "y": 871,
+        "w": 145,
+        "h": 447
+      },
+      "backFoot": {
+        "x": 349,
+        "y": 1179,
+        "w": 215,
+        "h": 321
+      }
+    },
+    "right": {
+      "head": {
+        "x": 389,
+        "y": 7,
+        "w": 219,
+        "h": 291
+      },
+      "torso": {
+        "x": 394,
+        "y": 203,
+        "w": 183,
+        "h": 513
+      },
+      "frontUpperArm": {
+        "x": 440,
+        "y": 237,
+        "w": 170,
+        "h": 388
+      },
+      "frontLowerArm": {
+        "x": 445,
+        "y": 468,
+        "w": 176,
+        "h": 475
+      },
+      "frontHand": {
+        "x": 450,
+        "y": 890,
+        "w": 148,
+        "h": 188
+      },
+      "backUpperArm": {
+        "x": 336,
+        "y": 237,
+        "w": 190,
+        "h": 388
+      },
+      "backLowerArm": {
+        "x": 342,
+        "y": 468,
+        "w": 179,
+        "h": 475
+      },
+      "backHand": {
+        "x": 396,
+        "y": 890,
+        "w": 120,
+        "h": 188
+      },
+      "frontThigh": {
+        "x": 433,
+        "y": 597,
+        "w": 188,
+        "h": 432
+      },
+      "frontShin": {
+        "x": 433,
+        "y": 872,
+        "w": 137,
+        "h": 446
+      },
+      "frontFoot": {
+        "x": 423,
+        "y": 1179,
+        "w": 212,
+        "h": 321
+      },
+      "backThigh": {
+        "x": 359,
+        "y": 597,
+        "w": 174,
+        "h": 432
+      },
+      "backShin": {
+        "x": 365,
+        "y": 872,
+        "w": 168,
+        "h": 446
+      },
+      "backFoot": {
+        "x": 360,
+        "y": 1179,
+        "w": 183,
+        "h": 319
+      }
+    },
+    "front_left": {
+      "head": {
+        "x": 378,
+        "y": 7,
+        "w": 294,
+        "h": 296
+      },
+      "torso": {
+        "x": 363,
+        "y": 208,
+        "w": 271,
+        "h": 522
+      },
+      "frontUpperArm": {
+        "x": 458,
+        "y": 242,
+        "w": 289,
+        "h": 395
+      },
+      "frontLowerArm": {
+        "x": 467,
+        "y": 478,
+        "w": 280,
+        "h": 483
+      },
+      "frontHand": {
+        "x": 487,
+        "y": 908,
+        "w": 235,
+        "h": 190
+      },
+      "backUpperArm": {
+        "x": 284,
+        "y": 242,
+        "w": 246,
+        "h": 395
+      },
+      "backLowerArm": {
+        "x": 241,
+        "y": 478,
+        "w": 280,
+        "h": 483
+      },
+      "backHand": {
+        "x": 266,
+        "y": 908,
+        "w": 270,
+        "h": 190
+      },
+      "frontThigh": {
+        "x": 444,
+        "y": 610,
+        "w": 297,
+        "h": 439
+      },
+      "frontShin": {
+        "x": 444,
+        "y": 890,
+        "w": 260,
+        "h": 454
+      },
+      "frontFoot": {
+        "x": 434,
+        "y": 1204,
+        "w": 275,
+        "h": 326
+      },
+      "backThigh": {
+        "x": 241,
+        "y": 610,
+        "w": 303,
+        "h": 439
+      },
+      "backShin": {
+        "x": 349,
+        "y": 890,
+        "w": 195,
+        "h": 454
+      },
+      "backFoot": {
+        "x": 253,
+        "y": 1204,
+        "w": 265,
+        "h": 238
+      }
+    },
+    "front_right": {
+      "head": {
+        "x": 375,
+        "y": 8,
+        "w": 259,
+        "h": 296
+      },
+      "torso": {
+        "x": 384,
+        "y": 209,
+        "w": 277,
+        "h": 523
+      },
+      "frontUpperArm": {
+        "x": 482,
+        "y": 244,
+        "w": 256,
+        "h": 395
+      },
+      "frontLowerArm": {
+        "x": 491,
+        "y": 480,
+        "w": 287,
+        "h": 484
+      },
+      "frontHand": {
+        "x": 512,
+        "y": 911,
+        "w": 241,
+        "h": 190
+      },
+      "backUpperArm": {
+        "x": 258,
+        "y": 244,
+        "w": 296,
+        "h": 395
+      },
+      "backLowerArm": {
+        "x": 258,
+        "y": 480,
+        "w": 287,
+        "h": 484
+      },
+      "backHand": {
+        "x": 283,
+        "y": 911,
+        "w": 265,
+        "h": 190
+      },
+      "frontThigh": {
+        "x": 468,
+        "y": 613,
+        "w": 310,
+        "h": 439
+      },
+      "frontShin": {
+        "x": 497,
+        "y": 893,
+        "w": 175,
+        "h": 454
+      },
+      "frontFoot": {
+        "x": 499,
+        "y": 1208,
+        "w": 261,
+        "h": 232
+      },
+      "backThigh": {
+        "x": 260,
+        "y": 613,
+        "w": 308,
+        "h": 439
+      },
+      "backShin": {
+        "x": 308,
+        "y": 893,
+        "w": 260,
+        "h": 454
+      },
+      "backFoot": {
+        "x": 303,
+        "y": 1208,
+        "w": 275,
+        "h": 326
+      }
+    },
+    "back_left": {
+      "head": {
+        "x": 362,
+        "y": 7,
+        "w": 270,
+        "h": 292
+      },
+      "torso": {
+        "x": 371,
+        "y": 204,
+        "w": 272,
+        "h": 515
+      },
+      "frontUpperArm": {
+        "x": 466,
+        "y": 238,
+        "w": 250,
+        "h": 390
+      },
+      "frontLowerArm": {
+        "x": 475,
+        "y": 470,
+        "w": 282,
+        "h": 476
+      },
+      "frontHand": {
+        "x": 496,
+        "y": 893,
+        "w": 236,
+        "h": 188
+      },
+      "backUpperArm": {
+        "x": 248,
+        "y": 238,
+        "w": 291,
+        "h": 390
+      },
+      "backLowerArm": {
+        "x": 248,
+        "y": 470,
+        "w": 282,
+        "h": 476
+      },
+      "backHand": {
+        "x": 280,
+        "y": 893,
+        "w": 244,
+        "h": 188
+      },
+      "frontThigh": {
+        "x": 453,
+        "y": 600,
+        "w": 304,
+        "h": 433
+      },
+      "frontShin": {
+        "x": 464,
+        "y": 875,
+        "w": 181,
+        "h": 448
+      },
+      "frontFoot": {
+        "x": 471,
+        "y": 1184,
+        "w": 263,
+        "h": 322
+      },
+      "backThigh": {
+        "x": 254,
+        "y": 600,
+        "w": 299,
+        "h": 433
+      },
+      "backShin": {
+        "x": 294,
+        "y": 875,
+        "w": 259,
+        "h": 448
+      },
+      "backFoot": {
+        "x": 289,
+        "y": 1184,
+        "w": 273,
+        "h": 322
+      }
+    },
+    "back_right": {
+      "head": {
+        "x": 366,
+        "y": 9,
+        "w": 295,
+        "h": 292
+      },
+      "torso": {
+        "x": 365,
+        "y": 207,
+        "w": 270,
+        "h": 515
+      },
+      "frontUpperArm": {
+        "x": 459,
+        "y": 240,
+        "w": 288,
+        "h": 390
+      },
+      "frontLowerArm": {
+        "x": 468,
+        "y": 472,
+        "w": 279,
+        "h": 478
+      },
+      "frontHand": {
+        "x": 488,
+        "y": 897,
+        "w": 230,
+        "h": 188
+      },
+      "backUpperArm": {
+        "x": 281,
+        "y": 240,
+        "w": 251,
+        "h": 390
+      },
+      "backLowerArm": {
+        "x": 244,
+        "y": 472,
+        "w": 279,
+        "h": 478
+      },
+      "backHand": {
+        "x": 269,
+        "y": 769,
+        "w": 271,
+        "h": 251
+      },
+      "frontThigh": {
+        "x": 445,
+        "y": 603,
+        "w": 296,
+        "h": 434
+      },
+      "frontShin": {
+        "x": 445,
+        "y": 879,
+        "w": 256,
+        "h": 448
+      },
+      "frontFoot": {
+        "x": 436,
+        "y": 1188,
+        "w": 270,
+        "h": 320
+      },
+      "backThigh": {
+        "x": 244,
+        "y": 603,
+        "w": 301,
+        "h": 434
+      },
+      "backShin": {
+        "x": 357,
+        "y": 879,
+        "w": 171,
+        "h": 448
+      },
+      "backFoot": {
+        "x": 251,
+        "y": 1188,
+        "w": 273,
+        "h": 322
+      }
+    }
+  },
+  "confidence": {
+    "front": 0.35,
+    "back": 0.35,
+    "left": 0.35,
+    "right": 0.35,
+    "front_left": 0.35,
+    "front_right": 0.35,
+    "back_left": 0.35,
+    "back_right": 0.35
+  },
+  "quality": {
+    "front": {
+      "head": 1.0,
+      "torso": 1.0,
+      "leftUpperArm": 1.0,
+      "leftLowerArm": 1.0,
+      "leftHand": 1.0,
+      "rightUpperArm": 1.0,
+      "rightLowerArm": 1.0,
+      "rightHand": 1.0,
+      "leftThigh": 1.0,
+      "leftShin": 1.0,
+      "leftFoot": 1.0,
+      "rightThigh": 1.0,
+      "rightShin": 1.0,
+      "rightFoot": 1.0
+    },
+    "back": {
+      "head": 1.0,
+      "torso": 1.0,
+      "leftUpperArm": 1.0,
+      "leftLowerArm": 1.0,
+      "leftHand": 1.0,
+      "rightUpperArm": 1.0,
+      "rightLowerArm": 1.0,
+      "rightHand": 1.0,
+      "leftThigh": 1.0,
+      "leftShin": 1.0,
+      "leftFoot": 1.0,
+      "rightThigh": 1.0,
+      "rightShin": 1.0,
+      "rightFoot": 1.0
+    },
+    "left": {
+      "head": 1.0,
+      "torso": 1.0,
+      "frontUpperArm": 1.0,
+      "frontLowerArm": 1.0,
+      "frontHand": 1.0,
+      "backUpperArm": 1.0,
+      "backLowerArm": 1.0,
+      "backHand": 1.0,
+      "frontThigh": 1.0,
+      "frontShin": 1.0,
+      "frontFoot": 1.0,
+      "backThigh": 1.0,
+      "backShin": 1.0,
+      "backFoot": 1.0
+    },
+    "right": {
+      "head": 1.0,
+      "torso": 1.0,
+      "frontUpperArm": 1.0,
+      "frontLowerArm": 1.0,
+      "frontHand": 1.0,
+      "backUpperArm": 1.0,
+      "backLowerArm": 1.0,
+      "backHand": 1.0,
+      "frontThigh": 1.0,
+      "frontShin": 1.0,
+      "frontFoot": 1.0,
+      "backThigh": 1.0,
+      "backShin": 1.0,
+      "backFoot": 1.0
+    },
+    "front_left": {
+      "head": 1.0,
+      "torso": 1.0,
+      "frontUpperArm": 1.0,
+      "frontLowerArm": 1.0,
+      "frontHand": 1.0,
+      "backUpperArm": 1.0,
+      "backLowerArm": 1.0,
+      "backHand": 0.988,
+      "frontThigh": 1.0,
+      "frontShin": 1.0,
+      "frontFoot": 1.0,
+      "backThigh": 1.0,
+      "backShin": 1.0,
+      "backFoot": 1.0
+    },
+    "front_right": {
+      "head": 1.0,
+      "torso": 1.0,
+      "frontUpperArm": 1.0,
+      "frontLowerArm": 1.0,
+      "frontHand": 1.0,
+      "backUpperArm": 1.0,
+      "backLowerArm": 1.0,
+      "backHand": 1.0,
+      "frontThigh": 1.0,
+      "frontShin": 1.0,
+      "frontFoot": 1.0,
+      "backThigh": 1.0,
+      "backShin": 1.0,
+      "backFoot": 1.0
+    },
+    "back_left": {
+      "head": 1.0,
+      "torso": 1.0,
+      "frontUpperArm": 1.0,
+      "frontLowerArm": 1.0,
+      "frontHand": 1.0,
+      "backUpperArm": 1.0,
+      "backLowerArm": 1.0,
+      "backHand": 1.0,
+      "frontThigh": 1.0,
+      "frontShin": 1.0,
+      "frontFoot": 1.0,
+      "backThigh": 1.0,
+      "backShin": 1.0,
+      "backFoot": 1.0
+    },
+    "back_right": {
+      "head": 1.0,
+      "torso": 1.0,
+      "frontUpperArm": 1.0,
+      "frontLowerArm": 1.0,
+      "frontHand": 1.0,
+      "backUpperArm": 1.0,
+      "backLowerArm": 1.0,
+      "backHand": 1.0,
+      "frontThigh": 1.0,
+      "frontShin": 1.0,
+      "frontFoot": 1.0,
+      "backThigh": 1.0,
+      "backShin": 1.0,
+      "backFoot": 1.0
+    }
+  },
+  "manualCorrections": {}
+}

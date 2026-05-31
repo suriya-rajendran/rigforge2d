@@ -31,8 +31,13 @@ character-engine/.tmp_left_output/
 character-engine/output_tmp*/
 character-engine/storage/
 
-# Local input assets can be large/private. Add curated samples manually if needed.
-character-engine/input/
+# Local input assets can be large/private. Track only the curated sample input.
+character-engine/input/*
+!character-engine/input/character_001/
+!character-engine/input/character_001/config.json
+!character-engine/input/character_001/views/
+!character-engine/input/character_001/views/*.png
+character-engine/input/character_001/*.backup.json
 
 # Logs
 *.log
