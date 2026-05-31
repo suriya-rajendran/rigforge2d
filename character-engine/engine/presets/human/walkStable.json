@@ -1,0 +1,13 @@
+{
+  "name": "walkStable",
+  "frames": 12,
+  "loop": true,
+  "curves": {
+    "thighSwingDegrees": 10,
+    "shinBendDegrees": 8,
+    "footRotationDegrees": 3,
+    "armSwingDegrees": 6,
+    "pelvisBobRatio": 0.006,
+    "torsoRotationDegrees": 1
+  }
+}

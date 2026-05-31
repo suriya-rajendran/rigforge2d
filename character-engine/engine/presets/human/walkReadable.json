@@ -1,0 +1,40 @@
+{
+  "name": "walkReadable",
+  "skeletonType": "human",
+  "frames": 12,
+  "loop": true,
+  "curves": {
+    "pelvisBob": {
+      "type": "sin_abs",
+      "amplitudeRatio": 0.01
+    },
+    "torsoCounter": {
+      "type": "sin",
+      "amplitudeDegrees": 1.5
+    },
+    "pelvisCounter": {
+      "type": "sin",
+      "amplitudeDegrees": 1.4
+    },
+    "thighSwing": {
+      "type": "sin",
+      "amplitudeDegrees": 16
+    },
+    "shinBend": {
+      "type": "swing_contact",
+      "amplitudeDegrees": 12
+    },
+    "footCounterRotation": {
+      "type": "contact_flatten",
+      "amplitudeDegrees": 4
+    },
+    "armSwing": {
+      "type": "sin",
+      "amplitudeDegrees": 10
+    },
+    "lowerArmBend": {
+      "type": "positive_sin",
+      "amplitudeDegrees": 5
+    }
+  }
+}

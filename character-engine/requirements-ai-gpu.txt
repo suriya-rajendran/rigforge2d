@@ -1,0 +1,17 @@
+# Install this only inside a separate CUDA worker venv, not the normal backend
+# venv. Most pose-guided diffusion animation repositories pin their own exact
+# versions, so this file is only the shared base stack.
+torch
+torchvision
+torchaudio
+diffusers
+transformers
+accelerate
+einops
+omegaconf
+safetensors
+opencv-python
+imageio
+imageio-ffmpeg
+av
+gradio

@@ -1,0 +1,327 @@
+{
+  "version": 1,
+  "purpose": "Human-readable correction memory for animation rules learned from visual verification.",
+  "verification": {
+    "gif_outputs": [
+      {
+        "id": "always_export_plain_and_skeleton_gifs",
+        "rule": "Every animation verification must produce two GIFs: a clean/plain GIF and a skeleton-or-marker overlay GIF.",
+        "status": "active"
+      }
+    ],
+    "manual_edit": [
+      {
+        "id": "manual_skeleton_edit_for_auto_failures",
+        "rule": "When the auto detector produces imperfect skeleton points, export an editable joint JSON, apply manual joint coordinates, regenerate animation previews, and compare plain/skeleton GIFs.",
+        "status": "active"
+      }
+    ]
+  },
+  "body_parts": {
+    "head": {
+      "role": "Round upper body part connected to the neck.",
+      "rules": [
+        "Stay attached to the animated neck point.",
+        "Idle may bob slightly, but head must not drift independently from neck.",
+        "Walk may follow body bob, but should not bend away from torso.",
+        "Debug face point belongs inside the visible head/face blob, not on a headband or hair edge."
+      ]
+    },
+    "neck": {
+      "role": "Connector between head and torso.",
+      "rules": [
+        "Always draw or preserve a visible connection between head and torso.",
+        "Use neck as the anchor for head placement."
+      ]
+    },
+    "torso": {
+      "role": "Main body mass between shoulders and hips.",
+      "rules": [
+        "Idle can breathe by small vertical bob and tiny chest expansion.",
+        "Walk can lean in the movement direction.",
+        "Do not detach torso from hips or neck."
+      ]
+    },
+    "arms": {
+      "role": "Shoulder-to-hand limbs.",
+      "rules": [
+        "Idle hands remain visible and relaxed near hips.",
+        "Walk arms counter-swing against legs.",
+        "For side walk, depth-separate arms so it does not become a front march."
+      ]
+    },
+    "legs": {
+      "role": "Hip-to-foot support limbs.",
+      "rules": [
+        "Idle feet stay planted.",
+        "Walk uses alternating contact and pass poses.",
+        "Do not mirror both legs toward camera for side walk."
+      ]
+    },
+    "feet": {
+      "role": "Ground contact shapes.",
+      "rules": [
+        "Idle feet remain flat and visible.",
+        "Walk feet alternate contact with the ground.",
+        "Remove detached foot fragments after frame composition.",
+        "Debug foot points must sit on visible shoe/sandal pixels, never below the sprite canvas."
+      ]
+    }
+  },
+  "animations": {
+    "walk": {
+      "target": "Side walk only. Do not generate a front-facing march for walk-left or walk-right.",
+      "learned_rules": [
+        {
+          "id": "walk_side_profile_not_front_march",
+          "symptom": "Both legs and both hands mirror around the center, making the character look like it is marching toward the camera.",
+          "rule": "Use one side-profile torso line, depth-separated arms, and horizontal foot stride instead of mirrored front-view limbs.",
+          "status": "active"
+        },
+        {
+          "id": "walk_head_neck_lock",
+          "symptom": "Head appears bent, floating, or detached when the torso leans.",
+          "rule": "Anchor the head center to the animated neck point. Torso may lean, but head follows the neck with only bob, not independent sideways drift.",
+          "status": "active"
+        },
+        {
+          "id": "walk_no_detached_feet",
+          "symptom": "Rotated foot pixels leave small broken sole fragments.",
+          "rule": "Remove tiny alpha components after composing each walk frame.",
+          "status": "active"
+        },
+        {
+          "id": "walk_direction_consistency",
+          "symptom": "Animation feels like walking backward when torso lean and contact foot direction disagree.",
+          "rule": "Keep body lean, arm counter-swing, and leading foot contact aligned to the same left-or-right direction.",
+          "status": "active"
+        },
+        {
+          "id": "walk_preserve_character_style",
+          "symptom": "Walk became a generic plain humanoid and lost the uploaded character costume.",
+          "rule": "For simple humanoid side walk, sample source colors for skin, shirt, pants, shoes, hair, headband/cloth, and draw the side-walk with those sampled colors instead of hardcoded generic colors.",
+          "status": "active"
+        },
+        {
+          "id": "walk_use_side_reference_when_front_pose_fails",
+          "symptom": "Front-facing source images produce side-walk guesses that can lose profile readability or distort costume parts.",
+          "rule": "When a side-view walk is required and the available source is front-facing, create or accept a side-view reference and use it as the walking source.",
+          "status": "active"
+        },
+        {
+          "id": "walk_side_pose_required",
+          "symptom": "A front-only source was used to invent a walking pose, which conflicts with the side-walk requirement.",
+          "rule": "Do not generate walk from a front-only pose. If no side pose is available, walk must be unavailable and the engine should require a side-view source with both arms visible.",
+          "status": "active"
+        },
+        {
+          "id": "walk_side_source_two_readable_arms",
+          "symptom": "The side source showed only one readable hand, making arm counter-swing impossible to judge.",
+          "rule": "A side-walk source must show two readable arms/hands: one arm forward and the other backward, separated from the torso enough for the engine to learn the arm motion first.",
+          "status": "active"
+        },
+        {
+          "id": "walk_stage_1_side_pose_arms_only",
+          "symptom": "The engine jumped straight to a full stylized side walk, moving legs/body/head before arm motion was approved.",
+          "rule": "For the first side-walk teaching stage, animate only the two arms from the side source pixels. Keep head, torso, and legs still until their stages are taught. Do not erase arm holes from the body layer during this study stage.",
+          "status": "active"
+        },
+        {
+          "id": "walk_stage_1_remove_static_source_arms",
+          "symptom": "The side-walk arm study showed the moving arms plus the original static hands from the source pose.",
+          "rule": "For side-walk arm study, remove only the original/static lower-arm and hand masks from the body layer before compositing the animated lower-arm/hand layers. Preserve static sleeves, torso, legs, and head.",
+          "status": "active"
+        },
+        {
+          "id": "walk_stage_1_hands_return_to_source_pose",
+          "symptom": "Arm movement did not clearly return to the original source pose before looping.",
+          "rule": "In side-walk arm study, start at the source pose, move the front/right hand backward and the rear/left hand forward, then return both hands exactly to the source pose by the final frame.",
+          "status": "active"
+        },
+        {
+          "id": "walk_stage_1_left_hand_cut_by_visible_skin_component",
+          "symptom": "Left/back hand masking cut a rectangular piece of the yellow body/sleeve instead of only the hand.",
+          "rule": "For the left/back hand in side-walk stage 1, isolate the connected visible skin-colored hand/forearm component inside the arm area. Use alpha transparency around that component as the boundary, not a rectangular crop or all lower arm pixels.",
+          "status": "active"
+        },
+        {
+          "id": "walk_stage_1_hand_mask_seeded_by_skeleton_points",
+          "symptom": "The skeleton showed the hand/lower-arm chain, but the rendered cut still behaved like a rectangular region.",
+          "rule": "Use the elbow and wrist skeleton points as seeds, then keep only the connected skin-colored component inside the side arm area. Stop the mask at transparent alpha boundaries so body, sleeve, and cloth pixels are not cut.",
+          "status": "active"
+        },
+        {
+          "id": "walk_stage_1_lower_arm_corridor_mask",
+          "symptom": "The side-walk left/back hand mask included a yellow torso/sleeve rectangle even though only the elbow-to-wrist hand chain should move.",
+          "rule": "For side-walk stage 1, build the moving hand/lower-arm layer from the elbow-to-wrist skeleton corridor clipped by the side-arm alpha. Do not expand the erase mask beyond that moving component.",
+          "status": "active"
+        },
+        {
+          "id": "walk_stage_1_include_fingers_by_alpha_boundary",
+          "symptom": "The hand mask followed the skeleton corridor but missed fingertip pixels at the visible edge of the hand.",
+          "rule": "After seeding the side-walk hand mask from the elbow-to-wrist corridor, grow it through connected visible alpha pixels inside the lower-arm/hand window so fingers are included up to the transparent boundary.",
+          "status": "active"
+        },
+        {
+          "id": "walk_stage_1_erase_static_finger_edges",
+          "symptom": "The moving hand contained most fingers, but tiny original fingertip edge pixels remained at the old hand position.",
+          "rule": "In side-walk stage 1, add a wrist-window skin/finger mask and softly include neighboring alpha edge pixels so finger outlines move with the hand and are erased from the static body layer.",
+          "status": "active"
+        },
+        {
+          "id": "walk_stage_1_finger_mask_final_component",
+          "symptom": "Improving finger coverage could also pull in tiny shirt-colored edge pixels near the hand.",
+          "rule": "After building the side-walk finger mask, apply a hand-color gate that rejects yellow cloth, then keep only the wrist-connected component so fingers remain complete without moving shirt pixels.",
+          "status": "active"
+        },
+        {
+          "id": "walk_stage_1_remove_tiny_detached_finger_artifacts",
+          "symptom": "After the hand moved, tiny detached edge specks could remain near the hand path even though the shirt and fingers were mostly correct.",
+          "rule": "After composing a side-walk hand frame, remove tiny detached alpha components while keeping connected hand/finger blobs intact.",
+          "status": "active"
+        },
+        {
+          "id": "walk_stage_1_finger_edge_alpha_outline",
+          "symptom": "Finger-edge pixels were not fixed because they are anti-aliased outline pixels, not solid skin-color pixels.",
+          "rule": "For side-walk hands, find the skin core, include the immediately connected alpha outline for finger edges, reject yellow-cloth pixels by color gap, then keep the wrist-connected component.",
+          "status": "active"
+        },
+        {
+          "id": "walk_stage_1_clear_hidden_rgb_before_rotating_hand",
+          "symptom": "The selected hand mask was correct, but shirt-colored pixels still appeared around finger/hand edges after movement.",
+          "rule": "When making a transparent hand layer, do not leave source-image RGB under zero-alpha pixels. Bleed RGB only from the visible hand pixels into nearby transparent pixels before rotation so interpolation cannot pull shirt colors or black fringes into finger edges.",
+          "status": "active"
+        },
+        {
+          "id": "outline_aware_rig_needed_for_perfect_motion",
+          "symptom": "Point-only skeleton and pixel cutout fixes repeatedly struggled with tiny anti-aliased hand/finger edges.",
+          "rule": "Build an outline-aware 2D humanoid model from every uploaded pose: full silhouette contour, sampled outline points, joint-to-outline anchors, and bone-local outline regions. Future movement should deform contour-bounded parts instead of relying only on point corridors or rectangles.",
+          "status": "active"
+        },
+        {
+          "id": "rig25d_outline_layers_before_more_walk_tuning",
+          "symptom": "Repeated hand/finger and rectangle-cut fixes were too local and did not give the engine a reusable body model.",
+          "rule": "Before teaching more walk/run/jump/hurt/death tuning, convert each pose into a 2.5D outline rig with full silhouette contour, per-part outlines, joint outline anchors, depth order, contact points, and reusable movement templates.",
+          "status": "active"
+        },
+        {
+          "id": "walk_avoid_pixel_puppet_tearing_on_side_dhoti",
+          "symptom": "Pixel puppet deformation preserved the side reference but tore the dhoti and created hanging leg fragments.",
+          "rule": "For narrow side-view humanoids, prefer the sampled-style side-walk renderer over dense pixel deformation when deformation causes cloth tearing.",
+          "status": "active"
+        },
+        {
+          "id": "walk_stage_1_front_pose_arms_only",
+          "symptom": "Trying to solve arms, body, head, and legs together made walk corrections hard to judge.",
+          "rule": "When only a front pose is available during walk teaching, generate walk as an arms-only study first: one arm moves to the front layer while the opposite arm moves to the back layer; keep body, head, and legs stable until later stages teach them.",
+          "status": "superseded"
+        }
+      ],
+      "verification_files": [
+        "test_output/verify_simple_humanoid/walk_preview.gif",
+        "test_output/verify_simple_humanoid/walk_sheet.png"
+      ]
+    },
+    "idle": {
+      "target": "Complete relaxed standing pose.",
+      "learned_rules": [
+        {
+          "id": "idle_preserve_source_sprite",
+          "symptom": "Auto layer render cut off or removed hands from idle.",
+          "rule": "For single-image and pose-sheet animation sources, animate from the intact resized pose sprite and keep auto layers for metadata/debug.",
+          "status": "active"
+        },
+        {
+          "id": "idle_keep_both_hands_visible",
+          "symptom": "A clothed humanoid idle lost one arm after the rig render absorbed it into the shirt.",
+          "rule": "Validate idle frames against the intact sprite path; both hands must remain visible unless the source pose intentionally hides one.",
+          "status": "active"
+        },
+        {
+          "id": "idle_no_hip_split_hand_tearing",
+          "symptom": "UI character preview showed thin broken hand/arm artifacts because idle breathing split the sprite around the hip line while hands hung near that line.",
+          "rule": "Do not split detailed front-view idle sprites through the hip/hand area. Preserve the full source sprite for breathing movement and repaint only the foot contact strip when planted feet are needed.",
+          "status": "active"
+        },
+        {
+          "id": "idle_remove_detached_upload_marks",
+          "symptom": "UI idle preview showed tiny red dots away from the character and a thin stray hand-side artifact after upload.",
+          "rule": "After background removal and during idle frame cleanup, remove small detached foreground components outside the character component before autocrop, resize, and animation.",
+          "status": "active"
+        },
+        {
+          "id": "idle_hand_points_are_debug_overlay",
+          "symptom": "Normal idle GIF preserved hands but did not show wrist/hand points.",
+          "rule": "Keep exported animation frames clean. Show wrist and hand points only in debug-joint previews, and repair collapsed wrist landmarks using the visible outer hand blobs.",
+          "status": "active"
+        },
+        {
+          "id": "idle_t_pose_auto_skeleton_outer_arm_correction",
+          "symptom": "A front T-pose character idled correctly, but the editable auto skeleton collapsed the outstretched arms near the torso.",
+          "rule": "When the front idle silhouette has a wide horizontal T-pose arm span, snap wrists to the outer hand pixels, place elbows midway between shoulder and wrist, and keep shoulders on the torso edge before building the editable skeleton.",
+          "status": "active"
+        },
+        {
+          "id": "idle_a_pose_auto_skeleton_diagonal_arm_correction",
+          "symptom": "A front A-pose character did not get classified as an arm-spread pose, so wrists and elbows stayed too close to the torso.",
+          "rule": "If the silhouette is not a horizontal T-pose, scan both sides from shoulder to hip for diagonal arm pixels. Snap wrists to the lower outer hand pixels and place elbows midway from shoulder to wrist.",
+          "status": "active"
+        },
+        {
+          "id": "idle_debug_overlay_body_rig_only",
+          "symptom": "Full skeleton debug overlay covered the face with eye/ear/finger/toe micro-points and made the idle rig look wrong.",
+          "rule": "Do not draw a full skeleton over an idle image that already contains body/leg markers. Add only the missing face and hand markers.",
+          "status": "superseded"
+        },
+        {
+          "id": "idle_no_duplicate_leg_or_foot_points",
+          "symptom": "Leg debug overlay showed duplicate heel/toe points on each sandal and made the feet look broken.",
+          "rule": "For this idle marker-correction mode, do not add leg or foot overlay points because they already exist in the source artwork.",
+          "status": "superseded"
+        },
+        {
+          "id": "idle_body_points_centerline",
+          "symptom": "Torso debug points looked like a noisy shoulder/hip box instead of a readable body structure.",
+          "rule": "Do not add generated torso/body points in marker-correction mode when the source already has body points.",
+          "status": "superseded"
+        },
+        {
+          "id": "idle_add_only_missing_face_and_hands",
+          "symptom": "User provided an idle character that already had body/leg points; only face and both hand points were missing.",
+          "rule": "In idle marker-correction preview, preserve the source sprite and overlay exactly three markers: face, left hand, and right hand. Do not add skeleton lines, body points, leg points, or foot points.",
+          "status": "superseded"
+        },
+        {
+          "id": "idle_skeleton_basic_points_high_contrast",
+          "symptom": "Idle skeleton overlay had too few points and marker colors matched the character artwork.",
+          "rule": "Skeleton GIF must show basic rig points and bones using thin high-contrast debug colors that do not match the character: magenta center points/lines, cyan limb joints, green hands, and red feet. Avoid a face-to-neck line so the face is not cluttered.",
+          "status": "active"
+        },
+        {
+          "id": "idle_detailed_front_hand_markers_use_skin_pixels",
+          "symptom": "Detailed front-view village character hand markers landed on sleeve/kurta edges instead of the visible hands.",
+          "rule": "For detailed front-view idle marker correction, locate hand markers from the lower outer skin-colored hand pixels, not from alpha outline alone.",
+          "status": "active"
+        },
+        {
+          "id": "idle_face_and_feet_snap_to_visible_pixels",
+          "symptom": "Face points landed on the headband and foot points dropped below the sandals.",
+          "rule": "Estimate face points inside the visible head blob and estimate feet from the bottom visible shoe/sandal blobs, not from rough body-height proportions.",
+          "status": "active"
+        },
+        {
+          "id": "dynamic_character_input_only",
+          "symptom": "A character-specific generator can make the engine look hardcoded to one costume or body type.",
+          "rule": "Do not add per-character animation generators. Use uploaded image pixels, detected landmarks, silhouette shape, and sampled colors to drive animation dynamically.",
+          "status": "active"
+        },
+        {
+          "id": "idle_part_aware_breathing",
+          "symptom": "Whole-sprite idle movement feels stiff and does not teach body-part roles.",
+          "rule": "Use part-aware idle: planted feet, stable legs, torso breathing, relaxed arms, and head locked to neck.",
+          "status": "active"
+        }
+      ]
+    }
+  }
+}

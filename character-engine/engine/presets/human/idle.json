@@ -1,0 +1,12 @@
+{
+  "name": "idle",
+  "skeletonType": "human",
+  "frames": 12,
+  "loop": true,
+  "curves": {
+    "breathBob": {
+      "type": "sin",
+      "amplitudeRatio": 0.004
+    }
+  }
+}

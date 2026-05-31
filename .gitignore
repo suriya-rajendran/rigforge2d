@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+
+# Local env files
+.env
+.env.*
+!.env.example
+
+# Generated engine data
+character-engine/output/
+character-engine/test_output/
+character-engine/tmp_phase1_config_test/
+character-engine/.tmp_left_output/
+character-engine/output_tmp*/
+character-engine/storage/
+
+# Local input assets can be large/private. Add curated samples manually if needed.
+character-engine/input/
+
+# Logs
+*.log
+*.err
+
+# Editor / assistant local state
+.claude/
+character-engine/.claude/
+.git-backups/
+
+# OS files
+Thumbs.db
+.DS_Store

@@ -1,0 +1,234 @@
+================================================================================
+CHARACTERFORGE IMAGE PROMPT BUILDER
+For: Midjourney / DALL-E / Stable Diffusion XL / Flux
+Goal: Create clean pose images for 2D character rigging and animation.
+================================================================================
+
+USE THIS ORDER
+1. Pick a CHARACTER TYPE.
+2. Pick a POSE.
+3. Combine: CHARACTER TYPE + POSE + ENGINE RULES.
+
+Do not generate a character sheet. Generate one character image per pose.
+
+
+================================================================================
+CHARACTER TYPES
+Choose one type block and place it before the pose prompt.
+================================================================================
+
+WARRIOR
+Armored fantasy warrior, ornate battle armor, strong heroic body shape, sword or
+axe kept close to the side, confident game character design, readable armor
+plates, bold silhouette.
+
+RANGER / ARCHER
+Hooded fantasy ranger, leather armor, green cloak behind the body, quiver on
+back, bow held low at the side, athletic lean build, face visible under hood,
+sharp stealth character silhouette.
+
+MAGE / WIZARD
+Fantasy mage, layered robe stopping above the ankles, staff held in one hand,
+feet visible below robe, elegant mystical costume, readable hands and sleeves,
+arcane but clean game character design.
+
+NINJA / ASSASSIN
+Dark ninja assassin, fitted cloth armor, light leather straps, daggers sheathed
+at hips, agile athletic body, sleek readable silhouette, no bulky cloak.
+
+KNIGHT / PALADIN
+Holy knight paladin, polished plate armor, cape behind shoulders, shield or
+sword kept close to body, noble heroic design, bright metal and cloth accents.
+
+GOD / DEITY
+Divine god-like character, majestic fantasy costume, glowing ornamental crown or
+halo shape, elegant robes or armor, powerful calm presence, sacred visual motifs,
+full body readable and not hidden by effects.
+
+DEMON
+Dark demon warrior, horns, clawed hands, sharp armor or dark cloth, tail optional
+but not covering legs, powerful readable silhouette, face visible, fantasy boss
+character design.
+
+GHOST / SPIRIT
+Ghostly spirit character, translucent pale clothing, floating cloth shapes kept
+behind the body, visible face and hands, readable humanoid body structure, subtle
+ethereal design without heavy glow.
+
+ANIMAL / BEAST
+Anthropomorphic beast character, upright bipedal stance, animal head and ears,
+humanoid arms and legs, visible paws or feet, readable joints, fantasy creature
+game character design.
+
+ROBOT / MECH
+Humanoid robot character, mechanical armor panels, visible joints, clean hard
+surface shapes, balanced game-ready silhouette, no complex wires hiding limbs.
+
+MONSTER
+Humanoid monster character, fantasy creature anatomy but clear bipedal structure,
+visible arms, claws, legs, and feet, readable face, strong boss-like silhouette.
+
+PRIEST / HEALER
+Holy healer character, white and gold robe stopping above ankles, staff held at
+side, gentle confident design, visible hands and feet, clean readable silhouette.
+
+
+================================================================================
+POSE PROMPTS
+Choose one pose block after the character type.
+================================================================================
+
+FRONT POSE
+Single full-body front-facing pose, neutral upright standing stance, arms
+slightly away from torso with visible gaps, legs slightly apart, feet
+shoulder-width apart, looking forward, symmetrical readable body shape.
+Best for idle, breathing, hurt, death, effects, simple jump.
+
+SIDE POSE
+Single full-body side-view pose, character facing right, neutral upright
+standing stance, arms and legs clearly visible, front leg and back leg separated
+enough to read the silhouette, hands visible, feet fully visible.
+Best for walk, run, dash, side jump.
+
+BACK POSE
+Single full-body back-facing pose, neutral upright standing stance, arms slightly
+away from body, legs slightly apart, back of head, shoulders, arms, hands, legs,
+and feet clearly visible, readable costume from the rear.
+Best for back idle, back walk, RPG four-direction movement.
+
+ATTACK POSE
+Single full-body attack-ready pose, balanced combat stance, weapon hand clearly
+visible, arms separated from torso, legs apart for stability, no motion blur, no
+extreme perspective, full body visible.
+Best for attack_1, attack_2, weapon animations.
+
+3/4 FRONT POSE
+Single full-body three-quarter front pose, body turned slightly to the right,
+neutral upright stance, face visible, both arms readable, legs separated, feet
+visible, strong game-character silhouette.
+Best for polished idle, walk, run, attack, general use.
+
+3/4 BACK POSE
+Single full-body three-quarter back pose, body turned slightly away, neutral
+upright stance, back and side silhouette readable, arms visible, legs separated,
+feet visible.
+Best for diagonal movement and RPG diagonal walk/run.
+
+JUMP POSE
+Single full-body jump pose, airborne or preparing to jump, knees bent, arms
+visible and separated from torso, legs clearly readable, feet visible, body fully
+inside the image, no motion blur.
+Best for jump, land, dodge.
+
+HURT POSE
+Single full-body hurt reaction pose, body leaning back slightly, arms visible,
+hands visible, legs still readable, feet visible, clear damage reaction without
+hiding the face or body joints.
+Best for hurt and hit reaction.
+
+DEATH POSE
+Single full-body defeated or falling pose, entire body visible, head, torso,
+arms, hands, legs, and feet readable, no cropping, clean silhouette, suitable for
+a game death animation.
+Best for death or knocked-down state.
+
+
+================================================================================
+ENGINE RULES
+Append this after every character type and pose.
+================================================================================
+
+Clean 2D game character art, full body visible from head to feet, centered
+character, sharp outline, flat cel-shaded colors, readable silhouette, high
+contrast, plain solid #00FF00 chroma key green background, no ground shadow.
+
+Rigging requirements:
+- One character only
+- Full body visible
+- Head, face, neck, torso, arms, hands, legs, and feet visible
+- Arms must not be pressed flat against the torso
+- Legs must not merge together
+- Feet must not be hidden under robe, cape, smoke, energy, or shadow
+- Clothing, cape, wings, tail, aura, or weapons must not hide body joints
+- No text, no labels, no watermark, no border, no frame
+- No character sheet, no multiple views, no extra poses in the same image
+- No scenery, no complex background, no floor, no cast shadow
+
+Hood rule:
+- Hood can cover the top of the head only
+- Eyes, nose, chin, jawline, and neck must remain visible
+
+Cape/cloak rule:
+- Cape stays behind the body
+- Cape must not cover arms, hands, legs, or feet
+- Cape must not become wider than the body at shoulder level
+
+Ghost/god/demon effect rule:
+- Effects must be subtle and stay behind the body
+- No glow, smoke, fire, aura, wings, or magic covering joints
+
+
+================================================================================
+NEGATIVE PROMPT
+Use this in Stable Diffusion / ComfyUI negative prompt.
+================================================================================
+
+text, letters, words, labels, annotations, numbers, symbols, watermark,
+signature, border, frame, box, panel, grid, multiple views, character sheet,
+multiple poses, extra characters, crowd, scenery, complex background, gradient
+background, white background, black background, grey background, shadow on
+ground, floor shadow, cropped figure, partial body, missing feet, missing hands,
+missing head, hidden arms, hidden legs, arms pressed against body, legs touching
+together, cloak covering arms, cape covering legs, robe covering feet, hood
+covering face, face fully covered, smoke covering body, fire covering body, aura
+covering body, wings covering arms, tail covering legs, overlapping limbs, bad
+anatomy, bad proportions, extra limbs, blurry, noisy, jpeg artifacts, pixelated,
+motion blur, heavy glow, bloom, dark silhouette, monochrome
+
+
+================================================================================
+MIDJOURNEY SUFFIX
+Append after the full prompt.
+================================================================================
+
+--ar 2:3 --style raw --q 2 --no text, labels, watermark, border, frame,
+character sheet, multiple views, multiple poses, extra characters, complex
+background, shadow, motion blur
+
+
+================================================================================
+COPY EXAMPLES
+================================================================================
+
+EXAMPLE 1 - GOD FRONT POSE
+Divine god-like character, majestic fantasy costume, glowing ornamental crown or
+halo shape, elegant robes or armor, powerful calm presence, sacred visual motifs,
+full body readable and not hidden by effects. Single full-body front-facing pose,
+neutral upright standing stance, arms slightly away from torso with visible
+gaps, legs slightly apart, feet shoulder-width apart, looking forward,
+symmetrical readable body shape. Clean 2D game character art, full body visible
+from head to feet, centered character, sharp outline, flat cel-shaded colors,
+readable silhouette, high contrast, plain solid #00FF00 chroma key green
+background, no ground shadow. Effects must be subtle and stay behind the body.
+No text, no labels, no watermark, no border, no character sheet, no multiple
+views, no extra poses.
+
+EXAMPLE 2 - BEAST SIDE POSE
+Anthropomorphic beast character, upright bipedal stance, animal head and ears,
+humanoid arms and legs, visible paws or feet, readable joints, fantasy creature
+game character design. Single full-body side-view pose, character facing right,
+neutral upright standing stance, arms and legs clearly visible, front leg and
+back leg separated enough to read the silhouette, hands visible, feet fully
+visible. Clean 2D game character art, centered character, sharp outline, flat
+cel-shaded colors, plain solid #00FF00 chroma key green background, no ground
+shadow. No text, no character sheet, no multiple views, no extra poses.
+
+EXAMPLE 3 - GHOST HURT POSE
+Ghostly spirit character, translucent pale clothing, floating cloth shapes kept
+behind the body, visible face and hands, readable humanoid body structure,
+subtle ethereal design without heavy glow. Single full-body hurt reaction pose,
+body leaning back slightly, arms visible, hands visible, legs still readable,
+feet visible, clear damage reaction without hiding the face or body joints.
+Clean 2D game character art, centered character, readable silhouette, plain
+solid #00FF00 chroma key green background. No smoke or aura covering body
+joints. No text, no labels, no character sheet, no multiple views.

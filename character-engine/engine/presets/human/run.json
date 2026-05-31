@@ -1,0 +1,40 @@
+{
+  "name": "run",
+  "skeletonType": "human",
+  "frames": 12,
+  "loop": true,
+  "curves": {
+    "pelvisBob": {
+      "type": "sin_abs",
+      "amplitudeRatio": 0.026
+    },
+    "torsoCounter": {
+      "type": "sin",
+      "amplitudeDegrees": 2.0
+    },
+    "pelvisCounter": {
+      "type": "sin",
+      "amplitudeDegrees": 2.8
+    },
+    "thighSwing": {
+      "type": "sin",
+      "amplitudeDegrees": 32
+    },
+    "shinBend": {
+      "type": "swing_contact",
+      "amplitudeDegrees": 28
+    },
+    "footCounterRotation": {
+      "type": "contact_flatten",
+      "amplitudeDegrees": 7
+    },
+    "armSwing": {
+      "type": "sin",
+      "amplitudeDegrees": 24
+    },
+    "lowerArmBend": {
+      "type": "positive_sin",
+      "amplitudeDegrees": 14
+    }
+  }
+}
